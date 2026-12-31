@@ -1,0 +1,104 @@
+[package]
+name = "spotify_radio"
+version = "0.4.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+authors = ["mat.nikola", "the authors of ViceRadio"]
+publish = false
+description = "Spotify, Apple Music and Deezer on GTA VI's car radio. Fork of MenfaMAN's gta-vi-spotify-radio; game layer from ViceRadio."
+
+[lib]
+name = "spotify_radio"
+crate-type = ["cdylib", "rlib"]
+
+
+[[bin]]
+name = "deskcheck"
+path = "src/bin/deskcheck.rs"
+
+[[bin]]
+name = "solcheck"
+path = "src/bin/solcheck.rs"
+
+[[bin]]
+name = "spauth"
+path = "src/bin/spauth.rs"
+
+[[bin]]
+name = "lyrcheck"
+path = "src/bin/lyrcheck.rs"
+
+[[bin]]
+name = "uishot"
+path = "src/bin/uishot.rs"
+
+[[bin]]
+name = "phoneshot"
+path = "src/bin/phoneshot.rs"
+
+[[bin]]
+name = "findcheck"
+path = "src/bin/findcheck.rs"
+
+[[bin]]
+name = "playcheck"
+path = "src/bin/playcheck.rs"
+
+[[bin]]
+name = "appshot"
+path = "src/bin/appshot.rs"
+
+[[bin]]
+name = "memcheck"
+path = "src/bin/memcheck.rs"
+
+[[bin]]
+name = "localcheck"
+path = "src/bin/localcheck.rs"
+
+[[bin]]
+name = "radioshot"
+path = "src/bin/radioshot.rs"
+
+[features]
+# For the bench without the game only: lets it ask for the station's sound.
+bench = []
+# For a run nobody plays: the pad is a script (`trial.rs`). Never in a release.
+trial = []
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+flate2 = "1"
+serde_json = "1"
+ureq = { version = "3", default-features = false, features = ["native-tls"] }
+sha2 = "0.10"
+getrandom = "0.3"
+fontdue = "0.9"
+# The reader fontdue itself reads fonts with: asked which shape a letter has, to read a font in part.
+ttf-parser = "0.25"
+tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+wasapi = "0.28"
+windows = { version = "0.62", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Media_Control",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Media_Audio",
+    "Win32_Security",
+    "Win32_Storage_Xps",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_JobObjects",
+    "Win32_System_Ole",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_UI_Accessibility",
+    "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+panic = "abort"

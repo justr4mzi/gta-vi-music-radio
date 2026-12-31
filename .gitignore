@@ -1,0 +1,5 @@
+target/
+*.asi
+*.dll
+spotify_radio.ini
+spotify_radio/

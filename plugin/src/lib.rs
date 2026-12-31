@@ -1,0 +1,82 @@
+//! Spotify on GTA VI's car radio, with the listener's library in the radio menu.
+//!
+//! The game side (`larp`, `vicehook`, `logo`, `folder`) is ViceRadio's, AGPL-3.0-only, by EmberReD
+//! (https://git.gtahub.st/EmberReD/viceradio), with a subtitle call, sprites and the game's radio actions
+//! added. The station on top is new: `soloist` runs Spotify's own player beside the game and takes its
+//! sound, `library` and `webapi` read the listener's library, `browse`, `screen` and `paint` are the panel
+//! under the radio menu, and `car` is what the game sees of it all. Until the listener has set that player
+//! up, `desktop` takes the sound of the Spotify app on the PC instead; `tap` is how either sound is taken
+//! and `sound` chooses between the two. `phone` puts a tile on the game's phone that opens the same library
+//! and what is playing as an app, whose page `glass` paints and lays over the phone's glass.
+
+pub mod apple_ui;
+pub mod audio;
+pub mod browse;
+pub mod clipboard;
+pub mod connect;
+pub mod covers;
+pub mod cues;
+pub mod deezer;
+pub mod demo;
+pub mod desktop;
+pub mod glass;
+pub mod inside;
+pub mod follow;
+pub mod lang;
+pub mod library;
+pub mod local;
+pub mod lyrics;
+pub mod menu;
+pub mod paint;
+pub mod pictures;
+pub mod player;
+pub mod prefs;
+pub mod screen;
+pub mod search;
+pub mod setup;
+pub mod soloist;
+pub mod sound;
+pub mod subtitles;
+pub mod tap;
+#[cfg(feature = "trial")]
+mod trial;
+pub mod webapi;
+// What the panel shows of the player itself: shuffle and repeat, the queue, the devices.
+pub mod devices;
+pub mod modes;
+pub mod queue;
+pub mod remote;
+// The panel walked in four directions with the D-pad, and kept open for that.
+pub mod grid;
+pub mod backdrop;
+pub mod hold;
+pub mod power;
+pub mod slow;
+pub mod stay;
+pub mod row;
+pub mod wake;
+pub mod wish;
+pub mod app;
+
+mod car;
+mod chord;
+mod config;
+#[allow(dead_code)]
+mod folder;
+mod guard;
+mod keys;
+#[allow(dead_code)]
+mod larp;
+#[allow(dead_code)]
+mod logo;
+mod phone;
+mod plugin;
+mod proxy;
+mod runner;
+#[allow(dead_code)]
+mod vicehook;
+pub mod viseplugin;
+// How much memory the plugin holds, and letting go of what is not on the screen.
+pub mod mem;
+mod rest;
+
